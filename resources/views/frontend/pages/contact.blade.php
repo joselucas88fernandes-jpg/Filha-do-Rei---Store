@@ -8,8 +8,8 @@
 				<div class="col-12">
 					<div class="bread-inner">
 						<ul class="bread-list">
-							<li><a href="{{route('home')}}">Home<i class="ti-arrow-right"></i></a></li>
-							<li class="active"><a href="javascript:void(0);">Contact</a></li>
+							<li><a href="{{route('home')}}">{{ __('general.home') }}<i class="ti-arrow-right"></i></a></li>
+							<li class="active"><a href="javascript:void(0);">{{ __('general.contact') }}</a></li>
 						</ul>
 					</div>
 				</div>
@@ -29,45 +29,45 @@
 									@php
 										$settings=DB::table('settings')->get();
 									@endphp
-									<h4>Get in touch</h4>
-									<h3>Write us a message @auth @else<span style="font-size:12px;" class="text-danger">[You need to login first]</span>@endauth</h3>
+									<h4>{{ __('general.get_in_touch') }}</h4>
+									<h3>{{ __('general.write_us_a_message') }} @auth @else<span style="font-size:12px;" class="text-danger">[{{ __('general.you_need_to_login_first') }}]</span>@endauth</h3>
 								</div>
 								<form class="form-contact form contact_form" method="post" action="{{route('contact.store')}}" id="contactForm" novalidate="novalidate">
 									@csrf
 									<div class="row">
 										<div class="col-lg-6 col-12">
 											<div class="form-group">
-												<label>Your Name<span>*</span></label>
-												<input name="name" id="name" type="text" placeholder="Enter your name">
+												<label>{{ __('general.your_name') }}<span>*</span></label>
+												<input name="name" id="name" type="text" placeholder="{{ __('general.your_name') }}">
 											</div>
 										</div>
 										<div class="col-lg-6 col-12">
 											<div class="form-group">
-												<label>Your Subjects<span>*</span></label>
-												<input name="subject" type="text" id="subject" placeholder="Enter Subject">
+												<label>{{ __('general.your_subjects') }}<span>*</span></label>
+												<input name="subject" type="text" id="subject" placeholder="{{ __('general.your_subjects') }}">
 											</div>
 										</div>
 										<div class="col-lg-6 col-12">
 											<div class="form-group">
-												<label>Your Email<span>*</span></label>
-												<input name="email" type="email" id="email" placeholder="Enter email address">
+												<label>{{ __('general.your_email') }}<span>*</span></label>
+												<input name="email" type="email" id="email" placeholder="{{ __('general.your_email') }}">
 											</div>	
 										</div>
 										<div class="col-lg-6 col-12">
 											<div class="form-group">
-												<label>Your Phone<span>*</span></label>
-												<input id="phone" name="phone" type="number" placeholder="Enter your phone">
+												<label>{{ __('general.your_phone') }}<span>*</span></label>
+												<input id="phone" name="phone" type="number" placeholder="{{ __('general.your_phone') }}">
 											</div>	
 										</div>
 										<div class="col-12">
 											<div class="form-group message">
-												<label>your message<span>*</span></label>
-												<textarea name="message" id="message" cols="30" rows="9" placeholder="Enter Message"></textarea>
+												<label>{{ __('general.your_message') }}<span>*</span></label>
+												<textarea name="message" id="message" cols="30" rows="9" placeholder="{{ __('general.your_message') }}"></textarea>
 											</div>
 										</div>
 										<div class="col-12">
 											<div class="form-group button">
-												<button type="submit" class="btn ">Send Message</button>
+												<button type="submit" class="btn ">{{ __('general.send_message') }}</button>
 											</div>
 										</div>
 									</div>
@@ -78,21 +78,21 @@
 							<div class="single-head">
 								<div class="single-info">
 									<i class="fa fa-phone"></i>
-									<h4 class="title">Call us Now:</h4>
+									<h4 class="title">{{ __('general.call_us_now') }}</h4>
 									<ul>
 										<li>@foreach($settings as $data) {{$data->phone}} @endforeach</li>
 									</ul>
 								</div>
 								<div class="single-info">
 									<i class="fa fa-envelope-open"></i>
-									<h4 class="title">Email:</h4>
+									<h4 class="title">{{ __('general.email') }}</h4>
 									<ul>
 										<li><a href="mailto:info@yourwebsite.com">@foreach($settings as $data) {{$data->email}} @endforeach</a></li>
 									</ul>
 								</div>
 								<div class="single-info">
 									<i class="fa fa-location-arrow"></i>
-									<h4 class="title">Our Address:</h4>
+									<h4 class="title">{{ __('general.our_address') }}</h4>
 									<ul>
 										<li>@foreach($settings as $data) {{$data->address}} @endforeach</li>
 									</ul>
@@ -121,13 +121,13 @@
 		<div class="modal-dialog" role="document">
 		  <div class="modal-content">
 			<div class="modal-header">
-				<h2 class="text-success">Thank you!</h2>
+				<h2 class="text-success">{{ __('general.thank_you') }}</h2>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 					<span aria-hidden="true">&times;</span>
 				</button>
 			</div>
 			<div class="modal-body">
-				<p class="text-success">Your message is successfully sent...</p>
+				<p class="text-success">{{ __('general.your_message_is_successfully_sent') }}</p>
 			</div>
 		  </div>
 		</div>
@@ -138,13 +138,13 @@
 		<div class="modal-dialog" role="document">
 		  <div class="modal-content">
 			<div class="modal-header">
-				<h2 class="text-warning">Sorry!</h2>
+				<h2 class="text-warning">{{ __('general.sorry') }}</h2>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 					<span aria-hidden="true">&times;</span>
 				</button>
 			</div>
 			<div class="modal-body">
-				<p class="text-warning">Something went wrong.</p>
+				<p class="text-warning">{{ __('general.something_went_wrong') }}</p>
 			</div>
 		  </div>
 		</div>

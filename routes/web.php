@@ -90,6 +90,10 @@ Route::get('payment', 'PayPalController@payment')->name('payment');
 Route::get('cancel', 'PayPalController@cancel')->name('payment.cancel');
 Route::get('payment/success', 'PayPalController@success')->name('payment.success');
 
+Route::get('mercadopago/payment', 'PaymentController@payment')->name('mercadopago.payment');
+Route::get('mercadopago/cancel', 'PaymentController@cancel')->name('mercadopago.cancel');
+Route::post('mercadopago/process', 'PaymentController@process')->name('mercadopago.process');
+
 
 
 // Backend section start
