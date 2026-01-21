@@ -11,8 +11,8 @@
 				<div class="col-12">
 					<div class="bread-inner">
 						<ul class="bread-list">
-							<li><a href="index1.html">Home<i class="ti-arrow-right"></i></a></li>
-							<li class="active"><a href="blog-single.html">About Us</a></li>
+							<li><a href="index1.html">{{ __('general.home') }}<i class="ti-arrow-right"></i></a></li>
+							<li class="active"><a href="blog-single.html">{{ __('general.about_us') }}</a></li>
 						</ul>
 					</div>
 				</div>
@@ -30,11 +30,11 @@
 							@php
 								$settings=DB::table('settings')->get();
 							@endphp
-							<h3>Welcome To <span>Eshop</span></h3>
+							<h3>{{ __('general.welcome_to') }} <span>Eshop</span></h3>
 							<p>@foreach($settings as $data) {{$data->description}} @endforeach</p>
 							<div class="button">
-								<a href="{{route('blog')}}" class="btn">Our Blog</a>
-								<a href="{{route('contact')}}" class="btn primary">Contact Us</a>
+								<a href="{{route('blog')}}" class="btn">{{ __('general.our_blog') }}</a>
+								<a href="{{route('contact')}}" class="btn primary">{{ __('general.contact_us') }}</a>
 							</div>
 						</div>
 					</div>
@@ -189,8 +189,8 @@
 					<!-- Start Single Service -->
 					<div class="single-service">
 						<i class="ti-rocket"></i>
-						<h4>Free shiping</h4>
-						<p>Orders over $100</p>
+						<h4>{{ __('general.free_shipping') }}</h4>
+						<p>{{ __('general.orders_over_100') }}</p>
 					</div>
 					<!-- End Single Service -->
 				</div>
@@ -198,8 +198,8 @@
 					<!-- Start Single Service -->
 					<div class="single-service">
 						<i class="ti-reload"></i>
-						<h4>Free Return</h4>
-						<p>Within 30 days returns</p>
+						<h4>{{ __('general.free_return') }}</h4>
+						<p>{{ __('general.within_30_days_returns') }}</p>
 					</div>
 					<!-- End Single Service -->
 				</div>
@@ -207,8 +207,8 @@
 					<!-- Start Single Service -->
 					<div class="single-service">
 						<i class="ti-lock"></i>
-						<h4>Sucure Payment</h4>
-						<p>100% secure payment</p>
+						<h4>{{ __('general.secure_payment') }}</h4>
+						<p>{{ __('general.100_secure_payment') }}</p>
 					</div>
 					<!-- End Single Service -->
 				</div>
@@ -216,8 +216,8 @@
 					<!-- Start Single Service -->
 					<div class="single-service">
 						<i class="ti-tag"></i>
-						<h4>Best Peice</h4>
-						<p>Guaranteed price</p>
+						<h4>{{ __('general.best_price') }}</h4>
+						<p>{{ __('general.guaranteed_price') }}</p>
 					</div>
 					<!-- End Single Service -->
 				</div>

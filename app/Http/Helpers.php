@@ -173,6 +173,12 @@ class Helper{
     public static function shipping(){
         return Shipping::orderBy('id','DESC')->get();
     }
+
+    public static function formatCurrency($amount, $locale = 'pt_BR', $currency = 'BRL')
+    {
+        $formatter = new \NumberFormatter($locale, \NumberFormatter::CURRENCY);
+        return $formatter->formatCurrency($amount, $currency);
+    }
 }
 
 ?>
